@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ata Midye - Mussel Origins | Ödeme ve IBAN Bilgileri</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Montserrat, Cinzel, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=JetBrains+Mono:wght@500;600;700&family=Montserrat:ital,wght@0,600;0,700;0,800;1,800;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        brand: ['Montserrat', 'sans-serif'],
+                        serifCaps: ['Cinzel', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        pureBlack: '#000000',
+                        carbonDark: '#0C0A09',
+                        cardDark: '#12100E',
+                        ataOrange: '#FF7A00',
+                        ataOrangeBright: '#FF9429',
+                        ataOrangeDeep: '#CC5E00',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Saf siyah (#000000) zemin üzerinde canlı turuncu (#FF7A00) ambiyans ışığı */
+        body {
+            background-color: #000000;
+            background-image: 
+                radial-gradient(circle at 50% 10%, rgba(255, 122, 0, 0.20) 0%, rgba(255, 122, 0, 0.05) 36%, transparent 64%),
+                radial-gradient(circle at 12% 88%, rgba(255, 122, 0, 0.10) 0%, transparent 45%),
+                radial-gradient(circle at 88% 84%, rgba(204, 94, 0, 0.10) 0%, transparent 45%),
+                linear-gradient(180deg, #030303 0%, #000000 50%, #070504 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Koyu Mat Karbon / Buzlu Cam Ana Kart */
+        .ata-card {
+            background: rgba(16, 13, 11, 0.90);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 122, 0, 0.36);
+            box-shadow: 
+                0 28px 65px rgba(0, 0, 0, 0.95),
+                0 0 42px rgba(255, 122, 0, 0.13),
+                inset 0 1px 0 rgba(255, 148, 41, 0.16);
+        }
+
+        /* Kopyalanabilir Bilgi Kutucukları */
+        .copy-box {
+            background: rgba(8, 7, 6, 0.88);
+            border: 1.5px solid rgba(255, 122, 0, 0.26);
+            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .copy-box:hover {
+            background: rgba(24, 18, 13, 0.98);
+            border-color: #FF7A00;
+            box-shadow: 0 0 26px rgba(255, 122, 0, 0.22);
+            transform: translateY(-1.5px);
+        }
+
+        .copy-box:active {
+            transform: scale(0.985);
+        }
+
+        /* Alıcı İsim Vurgu Kutusu */
+        .recipient-box {
+            background: linear-gradient(135deg, rgba(255, 122, 0, 0.14) 0%, rgba(12, 10, 8, 0.95) 100%);
+            border: 1.5px solid rgba(255, 122, 0, 0.45);
+        }
+
+        /* Kopyalama Anındaki Aktif Parlama Durumu */
+        .copy-box.copied-active {
+            border-color: #FF9429;
+            background: rgba(255, 122, 0, 0.18);
+            box-shadow: 0 0 28px rgba(255, 122, 0, 0.35);
+        }
+
+        /* Turuncu Enerji Şeridi */
+        .orange-bar {
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #FF7A00, #FF9429, #FF7A00, transparent);
+        }
+    </style>
+</head>
+<body class="text-stone-100 flex flex-col items-center justify-center p-4 sm:p-7 antialiased selection:bg-[#FF7A00] selection:text-black relative">
+
+    <!-- Arka Plan İnce Deniz Dalgası ve Midye Kabuğu Çizgi Dokusu -->
+    <svg class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-25" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <pattern id="wave-shell-grid" width="120" height="60" patternUnits="userSpaceOnUse">
+                <path d="M 0 30 Q 30 12, 60 30 T 120 30" fill="none" stroke="rgba(255, 122, 0, 0.16)" stroke-width="1"/>
+                <path d="M 0 50 Q 30 32, 60 50 T 120 50" fill="none" stroke="rgba(255, 122, 0, 0.08)" stroke-width="0.8"/>
+            </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#wave-shell-grid)"/>
+    </svg>
+
+    <!-- Ana İçerik Kapsayıcısı -->
+    <div class="relative z-10 w-full max-w-lg flex flex-col items-center">
+
+        <!-- Üst Merkez: Ata Midye - Mussel Origins Özel Gömülü SVG Logo -->
+        <header class="mb-5 sm:mb-7 flex flex-col items-center select-none w-full">
+            <div class="w-full max-w-[360px] sm:max-w-[420px] bg-black rounded-3xl px-4 py-6 sm:py-7 border border-[#FF7A00]/25 shadow-[0_20px_50px_rgba(0,0,0,0.9),0_0_35px_rgba(255,122,0,0.14)]">
+                <svg class="w-full h-auto block" viewBox="0 0 640 245" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ata Midye - Mussel Origins Logo">
+                    <defs>
+                        <!-- Hafif Turuncu Işıma Filtresi -->
+                        <filter id="ataOrangeGlow" x="-15%" y="-15%" width="130%" height="130%">
+                            <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                            <feMerge>
+                                <feMergeNode in="blur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+
+                    <!-- Saf Siyah Arka Plan -->
+                    <rect width="640" height="245" rx="16" fill="#000000"/>
+
+                    <!-- 1. Üst Ana Tipografi: Kalın İtalik Canlı Turuncu "Ata Midye" -->
+                    <text x="320" y="132" text-anchor="middle" font-family="'Montserrat', sans-serif" font-weight="900" font-style="italic" font-size="108" letter-spacing="-2.5" fill="#FF7A00" filter="url(#ataOrangeGlow)">
+                        Ata Midye
+                    </text>
+
+                    <!-- 2. Alt Bulut / Dalgalı Pill Rozet ("ta Midy" altında konumlanmış) -->
+                    <g id="mussel-origins-cloud" transform="translate(152, 138)">
+                        <!-- Organik Bulut / Kabuk Konturlu Turuncu Dolgu -->
+                        <path d="M 26 8 
+                                 C 36 2, 52 2, 62 7 
+                                 C 73 1, 91 1, 102 7 
+                                 C 114 2, 131 2, 142 8 
+                                 C 155 2, 173 2, 185 8 
+                                 C 198 2, 216 2, 228 8 
+                                 C 241 2, 259 2, 271 8 
+                                 C 284 3, 300 4, 310 11 
+                                 C 324 16, 326 36, 312 43 
+                                 C 302 50, 285 51, 272 45 
+                                 C 259 51, 241 51, 228 45 
+                                 C 215 51, 197 51, 184 45 
+                                 C 171 51, 153 51, 140 45 
+                                 C 127 51, 109 51, 96 45 
+                                 C 83 51, 65 51, 52 45 
+                                 C 39 51, 22 50, 12 43 
+                                 C -2 36, -1 16, 13 11 
+                                 C 17 9, 21 8, 26 8 Z" 
+                              fill="#FF7A00" stroke="#000000" stroke-width="3.5" stroke-linejoin="round"/>
+
+                        <!-- Siyah Small-Caps Tipografi: MUSSEL ORIGINS -->
+                        <text x="162" y="34" text-anchor="middle" font-family="'Cinzel', 'Montserrat', serif" font-weight="800" font-size="25.5" letter-spacing="1.6" fill="#000000">
+                            <tspan font-size="30">M</tspan>USSEL <tspan font-size="30">O</tspan>RIGINS
+                        </text>
+                    </g>
+                </svg>
+            </div>
+        </header>
+
+        <!-- Koyu Turuncu Vurgulu Ödeme ve IBAN Kartı -->
+        <main class="w-full ata-card rounded-3xl p-4 sm:p-6">
+            
+            <!-- Üst Turuncu Enerji Şeridi -->
+            <div class="orange-bar w-3/4 mx-auto mb-4 rounded-full"></div>
+
+            <!-- Üst Bilgilendirme Satırı -->
+            <div class="flex items-center justify-between mb-4 px-0.5">
+                <span class="font-brand text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.16em] text-[#FF7A00] flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#FF7A00] animate-pulse shadow-[0_0_10px_#FF7A00]"></span>
+                    Ödeme ve IBAN Bilgileri
+                </span>
+                <span class="text-[11px] font-medium text-stone-400">Dokunarak kopyalayın</span>
+            </div>
+
+            <!-- Tek Dokunuşla Kopyalanabilir Alanlar -->
+            <div class="flex flex-col gap-3">
+                
+                <!-- 1. ALICI AD SOYAD: BERKAY ATA -->
+                <button 
+                    type="button"
+                    id="btn-recipient"
+                    onclick="handleCopy('BERKAY ATA', 'Alıcı adı (Berkay Ata) kopyalandı', 'btn-recipient', 'btn-label-recipient')"
+                    class="copy-box recipient-box group w-full text-left rounded-2xl p-4 sm:p-4.5 flex items-center justify-between gap-3 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#FF7A00]/70"
+                    aria-label="Alıcı Ad Soyad Berkay Ata Bilgisini Kopyala"
+                >
+                    <div class="min-w-0 flex-1">
+                        <span class="block font-brand text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#FF9429] mb-1">
+                            ALICI AD SOYAD
+                        </span>
+                        <span class="block font-brand text-base sm:text-[18px] font-extrabold text-white tracking-wide group-hover:text-orange-100 transition-colors">
+                            BERKAY ATA
+                        </span>
+                    </div>
+
+                    <!-- Sağ Kopyala Rozeti -->
+                    <span class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-brand font-bold bg-[#FF7A00]/20 border border-[#FF7A00]/50 text-[#FF9429] group-hover:bg-[#FF7A00] group-hover:text-black transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                        </svg>
+                        <span id="btn-label-recipient">Kopyala</span>
+                    </span>
+                </button>
+
+                <!-- 2. BANKA: AKBANK & IBAN -->
+                <button 
+                    type="button"
+                    id="btn-iban"
+                    onclick="handleCopy('TR620004600248888000366185', 'Akbank IBAN kopyalandı', 'btn-iban', 'btn-label-iban')"
+                    class="copy-box group w-full text-left rounded-2xl p-4 sm:p-4.5 flex items-center justify-between gap-3 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#FF7A00]/70"
+                    aria-label="Akbank IBAN Numarasını Kopyala"
+                >
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[10.5px] font-brand font-extrabold uppercase tracking-wider bg-[#FF7A00] text-black">
+                                AKBANK
+                            </span>
+                            <span class="font-brand text-[10.5px] font-bold uppercase tracking-widest text-stone-400">
+                                IBAN
+                            </span>
+                        </div>
+                        <span class="block font-mono text-[13.5px] sm:text-[15.5px] font-bold text-white tracking-tight break-all group-hover:text-orange-100 transition-colors">
+                            TR62 0004 6002 4888 8000 3661 85
+                        </span>
+                    </div>
+
+                    <!-- Sağ Kopyala Rozeti -->
+                    <span class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-brand font-bold bg-[#1A1511] border border-[#FF7A00]/35 text-[#FF9429] group-hover:bg-[#FF7A00] group-hover:text-black group-hover:border-[#FF7A00] transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                        </svg>
+                        <span id="btn-label-iban">Kopyala</span>
+                    </span>
+                </button>
+
+            </div>
+
+            <!-- Alt Bilgilendirme Satırı -->
+            <div class="mt-5 pt-3.5 border-t border-[#FF7A00]/20 text-center">
+                <p class="text-[11px] text-stone-400">
+                    IBAN numarasına dokunduğunuzda banka uygulamaları için <strong class="font-semibold text-[#FF9429]">boşluksuz</strong> kopyalanır.
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Alt Kısım Turuncu Vurgulu Toast Bildirimi -->
+    <div 
+        id="toast" 
+        role="status" 
+        aria-live="polite"
+        class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-6 opacity-0 pointer-events-none transition-all duration-300 ease-out z-50 bg-[#12100E]/95 backdrop-blur-md text-white text-sm font-semibold px-5 py-3 rounded-full border border-[#FF7A00] shadow-[0_14px_34px_rgba(0,0,0,0.9),0_0_24px_rgba(255,122,0,0.35)] flex items-center gap-2.5 whitespace-nowrap"
+    >
+        <span class="w-5 h-5 rounded-full bg-[#FF7A00] flex items-center justify-center text-black shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+            </svg>
+        </span>
+        <span id="toast-message" class="tracking-wide">Kopyalandı</span>
+    </div>
+
+    <script>
+        let toastTimer = null;
+        const labelTimers = {};
+
+        /**
+         * Tıklanan bilgiyi panoya kopyalar ve rozet ile alt toast bildirimini tetikler.
+         */
+        function handleCopy(textToCopy, toastText, boxId, labelId) {
+            copyToClipboard(textToCopy);
+            triggerBoxFeedback(boxId, labelId);
+            showOrangeToast(toastText);
+        }
+
+        /**
+         * Tüm tarayıcılar, mobil cihazlar ve WebView/iFrame ortamları için uyumlu pano kopyalama
+         */
+        function copyToClipboard(text) {
+            try {
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-9999px';
+                textArea.style.top = '0';
+                document.body.appendChild(textArea);
+                
+                textArea.focus();
+                textArea.select();
+                textArea.setSelectionRange(0, 99999);
+                
+                const copied = document.execCommand('copy');
+                document.body.removeChild(textArea);
+
+                if (!copied && navigator.clipboard) {
+                    navigator.clipboard.writeText(text);
+                }
+            } catch (err) {
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(text).catch(e => console.error('Kopyalama hatası:', e));
+                }
+            }
+        }
+
+        /**
+         * Tıklanan kutunun sağındaki rozeti 'Kopyalandı ✓' olarak günceller
+         */
+        function triggerBoxFeedback(boxId, labelId) {
+            const box = document.getElementById(boxId);
+            const label = document.getElementById(labelId);
+            if (!box || !label) return;
+
+            box.classList.add('copied-active');
+            label.textContent = 'Kopyalandı ✓';
+
+            if (labelTimers[boxId]) {
+                clearTimeout(labelTimers[boxId]);
+            }
+
+            labelTimers[boxId] = setTimeout(() => {
+                box.classList.remove('copied-active');
+                label.textContent = 'Kopyala';
+            }, 1900);
+        }
+
+        /**
+         * Alt kısımda turuncu vurgulu toast bildirimini gösterir
+         */
+        function showOrangeToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            if (!toast || !toastMsg) return;
+
+            toastMsg.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-6');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            if (toastTimer) {
+                clearTimeout(toastTimer);
+            }
+
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-6');
+            }, 2200);
+        }
+    </script>
+</body>
+</html>
